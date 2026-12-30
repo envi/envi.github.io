@@ -12,8 +12,8 @@ Returns a paged list of AP Batches within the logged-in organization.
 
     You can filter the results as follows:
 
-    - For an exact match, use: ```$filter parameter–entity eq ‘string’```
-    - For a partial match, use: ```$filter=contains parameter–contains(entity, ‘string’)```
+    - For an exact match, use: ```$filter=entity eq 'string'```
+    - For a partial match, use: ```$filter=contains(entity, 'string')```
 
 
 !!! note 
@@ -27,7 +27,7 @@ td, th {
 }
 </style>
 
-|  <div style="width:200px">Parameter</div>  |  <div style="width:380px">Explanation</div>  |                      
+| Parameter | Explanation |                      
 |-----:|:-------|
 |**api-version**: string default: 1.0 <br> *in header*| The requested API version. |
 |**$filter**: string <br> *in query* | Restricts the set of items returned. Supports up to 100 expressions. |  
@@ -38,7 +38,7 @@ td, th {
 |**Authorization**: string default: <br> Bearer access_token <br> *in header* | Specify the type of the token (bearer) and insert the ```access_token``` obtained during authentication. |  
 
 ### Responses
-| <div style="width:200px">Response </div>|<div style="width:380px">Explanation</div>|                      
+| Response | Explanation |                      
 |-----:|:-------|
 |**200 OK**|OK|
 |**400 Bad Request**| The request contains incorrect input data. |
@@ -48,7 +48,7 @@ td, th {
 |**500 Internal Server Error**| The server encountered an unexpected condition that prevented it from fulfilling the request.|
 
 ### Properties
-|<div style="width:200px">Property </div> |<div style="width:420px">Explanation</div>|                      
+| Property | Explanation |                      
 |-----:|:-------|
 |**apBatchId**: string *(uuid)* | Unique Identifier of the Account Payable Batch |
 |**batchNo**: string | Identification Number of the Batch |
@@ -66,7 +66,7 @@ td, th {
 |**lastUpdatedBy**: string *(uuid)* | Unique Identifier of the last user who updated the Batched Invoice |
 |**lastUpdatedByUserName**: string | Name of the last user who updated the Batched Invoice |
 
-``` json title="Response Content-types: APPLICATION/JSON, APPLICATION/XML<br>Response example (200 OK)"
+``` json title="Response example (200 OK)"
 {
     "@odata.context": "link",
     "@odata.count": "number",
@@ -93,6 +93,7 @@ td, th {
 }
 ```
 
+
 ## Create a new AP Batch
 
 ### Path
@@ -102,13 +103,13 @@ POST /odata/Batches
 Creates a new AP Batch within the logged-in organization.
 
 ### Request body
-|  <div style="width:200px">Parameter</div>  |  <div style="width:420px">Explanation</div>  |                      
+|  Parameter | Explanation |                      
 |-----:|:-------|
-|**batchNo**: string | Identification Number of the Batch |
+|**batchNo**: string | Identification number of the Batch. <br> **Note**: Auto ID generation is always enabled for Batches. If ```batchNo``` is omitted, the Batch number is automatically generated. |
 |**reference**: string | Information concerning the Transaction |
 
 
-``` json title="Request Content-types: APPLICATION/JSON, APPLICATION/XML <br> Request Example"
+``` json title="Request example"
 {
     "batchNo": "string",
     "reference": "string"
@@ -116,14 +117,23 @@ Creates a new AP Batch within the logged-in organization.
     
 ```
 
+!!! note
+
+    As both ```batchNo``` and ```reference``` are optional, you can send an empty JSON object to create an AP Batch with an automatically generated Batch number and no reference.
+
+    ``` json title="Request example"
+    {}
+    ```
+
+    
 ### Request parameters
-|  <div style="width:200px">Parameter</div>  |  <div style="width:380px">Explanation</div>  |                      
+|  Parameter</div>  |  Explanation |                      
 |-----:|:-------|
 |**api-version**: string default: 1.0 <br> *in header*| The requested API version.|      
 |**Authorization**: string default: <br> Bearer access_token <br> *in header* | Specify the type of the token (bearer) and insert the ```access_token``` obtained during authentication. |
 
 ### Responses
-| <div style="width:200px">Response </div>|<div style="width:380px">Explanation</div>|                      
+| Response | Explanation |                      
 |-----:|:-------|
 |**204 No Content** | No Content | 
 |**400 Bad Request**| The request contains incorrect input data. |
@@ -144,14 +154,14 @@ Returns the details of the Batch specified by ID.
     This endpoint does not support logical operators (**in**, **gt**, **ge**, **lt**, **le**) for data filtering.
 
 ### Request parameters
-|  <div style="width:200px">Parameter</div>  |  <div style="width:380px">Explanation</div>  |                      
+|  Parameter | Explanation |                      
 |-----:|:-------|
 |**batchId**: string *(uuid)* <br> <span style="color: #F05D30">**required**</span> <br> *in path* | Enter the ID of the Batch. |
 |**api-version**: string default: 1.0 <br> *in header*| The requested API version. |      
 |**Authorization**: string default: <br> Bearer access_token <br> *in header* | Specify the type of the token (bearer) and insert the ```access_token``` obtained during authentication. |
 
 ### Responses
-| <div style="width:200px">Response </div>|<div style="width:380px">Explanation</div>|                      
+| Response | Explanation |                      
 |-----:|:-------|
 |**200 OK**|OK|      
 |**400 Bad Request**| The request contains incorrect input data. |
@@ -161,7 +171,7 @@ Returns the details of the Batch specified by ID.
 |**500 Internal Server Error**| The server encountered an unexpected condition that prevented it from fulfilling the request.|
 
 ### Properties
-|<div style="width:200px">Property </div> |<div style="width:420px">Explanation</div>|                      
+| Property | Explanation |                      
 |-----:|:-------|
 |**apBatchId**: string *(uuid)* | Unique Identifier of the Account Payable Batch |
 |**batchNo**: string | Identification Number of the Batch |
@@ -179,7 +189,7 @@ Returns the details of the Batch specified by ID.
 |**lastUpdatedBy**: string *(uuid)* | Unique Identifier of the last user who updated the Batched Invoice |
 |**lastUpdatedByUserName**: string | Name of the last user who updated the Batched Invoice |
 
-``` json title="Response Content-types: APPLICATION/JSON, APPLICATION/XML<br>Response example (200 OK)"
+``` json title="Response example (200 OK)"
 {
     "@odata.context": "link",
     "apBatchId": "00000000-0000-0000-0000-000000000000",
@@ -210,7 +220,7 @@ GET /odata/Batches({batchId})/invoices
 Returns a paged list of the existing invoices within the Batch specified by ID.
 
 ### Request parameters
-|  <div style="width:200px">Parameter</div>  |  <div style="width:380px">Explanation</div>  |                      
+|  Parameter | Explanation |                      
 |-----:|:-------|
 |**batchId**: string *(uuid)* <br> <span style="color: #F05D30">**required**</span> <br> *in path* | Enter the ID of the Batched Invoice. |
 |**api-version**: string default: 1.0 <br> *in header*| The requested API version.|     
@@ -222,7 +232,7 @@ Returns a paged list of the existing invoices within the Batch specified by ID.
 |**Authorization**: string default: <br> Bearer access_token <br> *in header* | Specify the type of the token (bearer) and insert the ```access_token``` obtained during authentication. |
 
 ### Responses
-| <div style="width:200px">Response </div>|<div style="width:380px">Explanation</div>|                      
+| Response | Explanation |                      
 |-----:|:-------|
 |**200 OK**|OK|      
 |**400 Bad Request**| The request contains incorrect input data. |
@@ -232,7 +242,7 @@ Returns a paged list of the existing invoices within the Batch specified by ID.
 |**500 Internal Server Error**| The server encountered an unexpected condition that prevented it from fulfilling the request.|
 
 ### Properties
-|<div style="width:200px">Property </div> |<div style="width:420px">Explanation</div>|                      
+| Property | Explanation |                      
 |-----:|:-------|
 |**apMatchedInvoiceId**: string *(uuid)* | Unique Identifier of the Account Payable Matched Invoice |
 |**purchaseOrderId**: string *(uuid)* | Unique Identifier of the Purchase Order |
@@ -294,7 +304,7 @@ Returns a paged list of the existing invoices within the Batch specified by ID.
 |**projectNoDescription**: string | Description of the Project Number |
 |**shippingGLCode**: string | General Ledger Code for shipping and handling charges |
 
-``` json title="Response Content-types: APPLICATION/JSON, APPLICATION/XML<br>Response example (200 OK)"
+``` json title="Response example (200 OK)"
 {
   "items": [
     {
@@ -374,13 +384,13 @@ POST /odata/Batches({batchId})/Invoices
 Adds an invoice with the **Vouchered** status to an existing Batch within the logged-in organization. After being added, the invoice’s status changes to **Batched**.
 
 ### Request parameters
-|  <div style="width:200px">Parameter</div>  |  <div style="width:380px">Explanation</div>  |                      
+|  Parameter | Explanation |                      
 |-----:|:-------|
 |**batchId**: string *(uuid)* <br> <span style="color: #F05D30">**required**</span> <br> *in path* | Enter the ID of the Batched Invoice. |
 |**api-version**: string default: 1.0 <br> *in header*| The requested API version.|     
 |**Authorization**: string default: <br> Bearer access_token <br> *in header* | Specify the type of the token (bearer) and insert the ```access_token``` obtained during authentication. |
 
-``` json title="Request Content-types: APPLICATION/JSON, APPLICATION/XML <br> Request Example"
+``` json title="Request example"
 {
     "apMatchedInvoiceId": "00000000-0000-0000-0000-000000000000",
     "purchaseOrderId": "00000000-0000-0000-0000-000000000000",
@@ -441,7 +451,7 @@ Adds an invoice with the **Vouchered** status to an existing Batch within the lo
 
 ```
 ### Responses
-| <div style="width:200px">Response </div>|<div style="width:380px">Explanation</div>|                      
+| Response | Explanation |                      
 |-----:|:-------|
 |**204 No Content**| No Content |      
 |**400 Bad Request**| The request contains incorrect input data. |
@@ -449,9 +459,8 @@ Adds an invoice with the **Vouchered** status to an existing Batch within the lo
 |**403 Forbidden**|The user doesn’t have the appropriate privileges.|
 |**500 Internal Server Error**| The server encountered an unexpected condition that prevented it from fulfilling the request.|
 
-
 ### Custom errors
-| <div style="width:200px">Response </div>|<div style="width:420px">Explanation</div>|                      
+| Response | Explanation|                      
 |-----:|:-------|
 |**400 Bad Request** | The invoice is NOT in the **Vouchered** status |
 
@@ -470,14 +479,14 @@ POST /odata/Batches({batchId})/Export
 Changes the Batch status to **Exported** when the specified Batch has at least one invoice.
 
 ### Request parameters
-|  <div style="width:200px">Parameter</div>  |  <div style="width:380px">Explanation</div>  |                      
+|  Parameter | Explanation |                      
 |-----:|:-------|
 |**batchId**: string *(uuid)* <br> <span style="color: #F05D30">**required**</span> <br> *in path* | Enter the ID of the Batched Invoice. |
 |**api-version**: string default: 1.0 <br> *in header*| The requested API version. |     
 |**Authorization**: string default: <br> Bearer access_token <br> *in header* | Specify the type of the token (bearer) and insert the ```access_token``` obtained during authentication. |
 
 ### Responses
-| <div style="width:200px">Response </div>|<div style="width:380px">Explanation</div>|                      
+| Response | Explanation |                      
 |-----:|:-------|
 |**204 No Content**| No Content |      
 |**400 Bad Request**| This Batch cannot be exported because it doesn't contain any invoices.|
@@ -494,14 +503,14 @@ POST /odata/Batches({batchId})/SubmitToQueued
 Submits the AP Batch to the **Queued** status.
 
 ### Request parameters
-|  <div style="width:200px">Parameter</div>  |  <div style="width:380px">Explanation</div>  |                      
+| Parameter | Explanation |                      
 |-----:|:-------|
 |**batchId**: string *(uuid)* <br> <span style="color: #F05D30">**required**</span> <br> *in path* | Enter the ID of the Batched Invoice. |
 |**api-version**: string default: 1.0 <br> *in header*|The requested API version.|     
 |**Authorization**: string default: <br> Bearer access_token <br> *in header* | Specify the type of the token (bearer) and insert the ```access_token``` obtained during authentication. |
 
 ### Responses
-| <div style="width:200px">Response </div>|<div style="width:380px">Explanation</div>|                      
+| Response | Explanation |                      
 |-----:|:-------|
 |**204 No Content**| No Content |          
 |**400 Bad Request**| The request contains incorrect input data. |
@@ -510,7 +519,7 @@ Submits the AP Batch to the **Queued** status.
 |**500 Internal Server Error**| The server encountered an unexpected condition that prevented it from fulfilling the request.|
 
 ### Custom errors
-| <div style="width:200px">Response </div>|<div style="width:420px">Explanation</div>|                      
+| Response | Explanation |                      
 |-----:|:-------|
 |**400 Bad Request** | The specified Batch exists in the **Queued** status. |
 
@@ -533,7 +542,7 @@ POST /odata/Batches({batchId})/ExportHistory
 Creates a new Export History record for the specified AP Batch.
 
 ### Request body
-|  <div style="width:200px">Parameter</div>  |  <div style="width:420px">Explanation</div>  |                      
+| Parameter| Explanation |                      
 |-----:|:-------|
 |**deliveryType**: integer *(int32)* | Type of the delivery (**Download**: 1, **FTP**: 2, **Scheduled FTP**: 3, **API**: 4)|
 |**interfaceDescription**: string | Description of the interface used for the export |
@@ -545,7 +554,7 @@ Creates a new Export History record for the specified AP Batch.
 |**fileName**: string | Name of the exported file |
 
 
-``` json title="Request Content-types: APPLICATION/JSON, APPLICATION/XML <br> Request Example"
+``` json title="Request example"
 {
     "deliveryType": "integer (int32)",
     "interfaceDescription": "string",
@@ -560,14 +569,14 @@ Creates a new Export History record for the specified AP Batch.
 ```
 
 ### Request parameters
-|  <div style="width:200px">Parameter</div>  |  <div style="width:380px">Explanation</div>  |                      
+| Parameter | Explanation |                      
 |-----:|:-------|
 |**batchId**: string *(uuid)* <br> <span style="color: #F05D30">**required**</span> <br> *in path* | Enter the ID of the Batch. |
 |**api-version**: string default: 1.0 <br> *in header*| The requested API version.|      
 |**Authorization**: string default: <br> Bearer access_token <br> *in header* | Specify the type of the token (bearer) and insert the ```access_token``` obtained during authentication. |
 
 ### Responses
-| <div style="width:200px">Response </div>|<div style="width:380px">Explanation</div>|                      
+| Response | Explanation |                      
 |-----:|:-------|
 |**200 OK**| OK |
 |**400 Bad Request**| The request contains incorrect input data. |      
@@ -575,6 +584,6 @@ Creates a new Export History record for the specified AP Batch.
 |**403 Forbidden**| The user doesn’t have the appropriate privileges. |
 |**500 Internal Server Error**| The server encountered an unexpected condition that prevented it from fulfilling the request.|
 
-``` json title="Response Content-types: APPLICATION/JSON, APPLICATION/XML<br>Response Example (200 OK)"
+``` json title="Response example (200 OK)"
 "00000000-0000-0000-0000-000000000000"
 ```
